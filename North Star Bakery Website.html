@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>North Star Bakery | Artisan Bread & Pastries</title>
+  <style>
+    :root {
+      --bg: #fdf8f2;
+      --surface: #ffffff;
+      --primary: #5c3a21;
+      --accent: #c87d32;
+      --accent-dark: #a66424;
+      --text: #2c1e16;
+      --muted: #6e5a4d;
+      --border: #e6d8c8;
+      --success: #2e6b3e;
+      --error: #b3261e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Skip Link for Accessibility */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 18px;
+      z-index: 1000;
+    }
+    .skip-link:focus { left: 10px; top: 10px; }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    nav button {
+      background: transparent;
+      border: none;
+      color: #fdf8f2;
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    nav button:hover,
+    nav button:focus,
+    nav button.active {
+      background: var(--accent);
+      outline: 2px solid transparent;
+    }
+
+    nav button:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 5%;
+    }
+
+    .page-section { display: none; }
+    .page-section.active { display: block; }
+
+    .hero {
+      background: linear-gradient(135deg, #5c3a21 0%, #8c5a32 100%);
+      color: #fff;
+      padding: 4rem 2rem;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .hero p { font-size: 1.15rem; max-width: 650px; margin: 0 auto 1.5rem; }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover, .btn:focus { background: var(--accent-dark); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 { color: var(--primary); margin-bottom: 0.5rem; }
+    .price { font-weight: 700; color: var(--accent-dark); margin: 0.5rem 0 1rem; }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .cart-banner {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 10px;
+      padding: 1rem 1.5rem;
+      margin-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+      max-width: 600px;
+    }
+
+    .form-group { margin-bottom: 1.25rem; }
+    label { display: block; font-weight: 600; margin-bottom: 0.4rem; }
+    input, textarea, select {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-size: 0.9rem;
+      margin-top: 0.35rem;
+      display: none;
+    }
+
+    .success-banner {
+      background: #e9f5ec;
+      border: 1px solid var(--success);
+      color: var(--success);
+      padding: 1rem;
+      border-radius: 6px;
+      margin-top: 1rem;
+      display: none;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 5%;
+      margin-top: 3rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 640px) {
+      header { flex-direction: column; text-align: center; }
+      nav ul { justify-content: center; }
+      .hero h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="brand">North Star Bakery</div>
+    <nav aria-label="Main Navigation">
+      <ul>
+        <li><button type="button" class="nav-btn active" data-page="home">Home</button></li>
+        <li><button type="button" class="nav-btn" data-page="menu">Menu &amp; Order</button></li>
+        <li><button type="button" class="nav-btn" data-page="about">About Us</button></li>
+        <li><button type="button" class="nav-btn" data-page="contact">Contact</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- HOME PAGE -->
+    <section id="home" class="page-section active" aria-labelledby="home-heading">
+      <div class="hero">
+        <h1 id="home-heading">Freshly Baked Every Morning</h1>
+        <p>Small-batch sourdough, flaky pastries, and custom celebration cakes crafted daily in the heart of the neighborhood.</p>
+        <button type="button" class="btn" id="hero-order-btn">Explore Our Menu</button>
+      </div>
+
+      <h2>Customer Favorites</h2>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Country Sourdough</h3>
+          <p>Slow-fermented 24 hours for a crisp crust and tender crumb.</p>
+          <p class="price">$8.50</p>
+        </article>
+        <article class="card">
+          <h3>Cardamom Morning Bun</h3>
+          <p>Laminated brioche twisted with freshly ground cardamom sugar.</p>
+          <p class="price">$4.75</p>
+        </article>
+        <article class="card">
+          <h3>Blueberry Galette</h3>
+          <p>Flaky all-butter pastry filled with wild Maine blueberries.</p>
+          <p class="price">$6.00</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- MENU & INTERACTIVE FILTER + LOCALSTORAGE CART PAGE -->
+    <section id="menu" class="page-section" aria-labelledby="menu-heading">
+      <h1 id="menu-heading">Our Daily Menu</h1>
+      <p>Filter by category or add items to your saved pickup bag. Your bag stays saved even if you refresh the page!</p>
+
+      <div class="filter-bar" role="group" aria-label="Filter menu items by category">
+        <button type="button" class="filter-btn active" data-filter="all">All Items</button>
+        <button type="button" class="filter-btn" data-filter="bread">Artisan Bread</button>
+        <button type="button" class="filter-btn" data-filter="pastry">Pastries</button>
+        <button type="button" class="filter-btn" data-filter="cakes">Cakes</button>
+      </div>
+
+      <div id="menu-grid" class="grid-3"></div>
+
+      <div class="cart-banner" aria-live="polite">
+        <div>
+          <strong>Saved Pickup Bag:</strong> <span id="cart-count">0</span> item(s) &bull;
+          Total: $<span id="cart-total">0.00</span>
+        </div>
+        <button type="button" class="filter-btn" id="clear-cart-btn">Clear Bag</button>
+      </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section id="about" class="page-section" aria-labelledby="about-heading">
+      <h1 id="about-heading">Our Story</h1>
+      <div class="card" style="margin-top: 1rem;">
+        <p>Founded with a passion for traditional baking, North Star Bakery partners with regional grain mills and local dairy farms to bring honest, handmade baked goods to our community every single day.</p>
+        <p style="margin-top: 1rem;"><strong>Hours:</strong> Tuesday – Sunday, 7:00 AM – 4:00 PM</p>
+        <p><strong>Location:</strong> 214 Maple Street, Minneapolis, MN</p>
+      </div>
+    </section>
+
+    <!-- CONTACT & FORM VALIDATION PAGE -->
+    <section id="contact" class="page-section" aria-labelledby="contact-heading">
+      <h1 id="contact-heading">Custom Orders &amp; Contact</h1>
+      <p style="margin-bottom: 1.5rem;">Have a question or want to request a custom cake? Send us a message below.</p>
+
+      <form id="contact-form" novalidate>
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" name="name" placeholder="Jane Doe" aria-required="true">
+          <p id="name-error" class="error-msg">Please enter your full name.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" placeholder="jane@example.com" aria-required="true">
+          <p id="email-error" class="error-msg">Please enter a valid email address.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message / Order Details *</label>
+          <textarea id="message" name="message" rows="4" placeholder="Tell us about your order..." aria-required="true"></textarea>
+          <p id="message-error" class="error-msg">Please include a brief message (at least 10 characters).</p>
+        </div>
+
+        <button type="submit" class="btn">Send Message</button>
+        <div id="form-success" class="success-banner" role="status">
+          Thank you! Your message has been received and saved for our team.
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 North Star Bakery. Freshly baked daily.</p>
+  </footer>
+
+  <script>
+    // Menu Data
+    const menuItems = [
+      { id: 1, name: "Country Sourdough", category: "bread", price: 8.50, desc: "Crisp golden crust, tangy fermented crumb." },
+      { id: 2, name: "Rosemary Sea Salt Focaccia", category: "bread", price: 7.00, desc: "Olive oil enriched with fresh rosemary." },
+      { id: 3, name: "Cardamom Morning Bun", category: "pastry", price: 4.75, desc: "Flaky pastry dusted with cardamom sugar." },
+      { id: 4, name: "Almond Croissant", category: "pastry", price: 5.25, desc: "Twice-baked with rich almond frangipane." },
+      { id: 5, name: "Lemon Olive Oil Cake", category: "cakes", price: 28.00, desc: "Moist citrus sponge with light glaze." },
+      { id: 6, name: "Dark Chocolate Torte", category: "cakes", price: 34.00, desc: "Flourless Belgian chocolate ganache cake." }
+    ];
+
+    // Navigation Logic
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const sections = document.querySelectorAll('.page-section');
+
+    function showPage(pageId) {
+      sections.forEach(s => s.classList.toggle('active', s.id === pageId));
+      navButtons.forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
+    }
+
+    navButtons.forEach(btn => {
+      btn.addEventListener('click', () => showPage(btn.dataset.page));
+    });
+
+    document.getElementById('hero-order-btn').addEventListener('click', () => showPage('menu'));
+
+    // Menu Filter & localStorage Cart
+    const menuGrid = document.getElementById('menu-grid');
+    const cartCountEl = document.getElementById('cart-count');
+    const cartTotalEl = document.getElementById('cart-total');
+
+    let savedCart = JSON.parse(localStorage.getItem('northStarCart')) || [];
+
+    function updateCartUI() {
+      const count = savedCart.length;
+      const total = savedCart.reduce((sum, item) => sum + item.price, 0);
+      cartCountEl.textContent = count;
+      cartTotalEl.textContent = total.toFixed(2);
+      localStorage.setItem('northStarCart', JSON.stringify(savedCart));
+    }
+
+    function renderMenu(filter = 'all') {
+      menuGrid.innerHTML = '';
+      const filtered = filter === 'all' ? menuItems : menuItems.filter(i => i.category === filter);
+      filtered.forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <div>
+            <h3>${item.name}</h3>
+            <p>${item.desc}</p>
+            <p class="price">$${item.price.toFixed(2)}</p>
+          </div>
+          <button type="button" class="btn" data-add-id="${item.id}">Add to Bag</button>
+        `;
+        menuGrid.appendChild(card);
+      });
+
+      document.querySelectorAll('[data-add-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = menuItems.find(i => i.id === Number(btn.dataset.addId));
+          if (item) {
+            savedCart.push(item);
+            updateCartUI();
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderMenu(btn.dataset.filter);
+      });
+    });
+
+    document.getElementById('clear-cart-btn').addEventListener('click', () => {
+      savedCart = [];
+      updateCartUI();
+    });
+
+    renderMenu();
+    updateCartUI();
+
+    // Form Validation
+    const form = document.getElementById('contact-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameVal = document.getElementById('name').value.trim();
+      const emailVal = document.getElementById('email').value.trim();
+      const msgVal = document.getElementById('message').value.trim();
+
+      const nameErr = document.getElementById('name-error');
+      const emailErr = document.getElementById('email-error');
+      const msgErr = document.getElementById('message-error');
+      const successBanner = document.getElementById('form-success');
+
+      let valid = true;
+
+      if (nameVal === '') { nameErr.style.display = 'block'; valid = false; } else { nameErr.style.display = 'none'; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) { emailErr.style.display = 'block'; valid = false; } else { emailErr.style.display = 'none'; }
+      if (msgVal.length < 10) { msgErr.style.display = 'block'; valid = false; } else { msgErr.style.display = 'none'; }
+
+      if (valid) {
+        successBanner.style.display = 'block';
+        form.reset();
+      } else {
+        successBanner.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
